@@ -209,8 +209,8 @@ __marimo__/
 /artifacts_*/*
 .idea/*
 /pic/*
-/metrics/*
 /*.sh
 /_metrics/*
 /_pic/*
 /source_old/*
+.~lock.*
