@@ -332,5 +332,6 @@ def run_classification_repeated_cv(
 
     if 'shap' in metrics_aggregate:
         metrics_aggregate['signed_shap'] = mean_shaps_df
+        metrics_aggregate['data_signed_shap'] = mean_data_df
     metrics_aggregate['predictions'] = pd.DataFrame(all_pred_rows)
     return metrics_aggregate

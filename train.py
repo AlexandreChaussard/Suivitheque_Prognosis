@@ -223,6 +223,10 @@ if not config['rank']:
             f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
             index=True
         )
+        metrics['data_signed_shap'].to_csv(
+            f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_data_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
+            index=True
+        )
 
         print('Covariates ranking:')
         print(metrics['shap'].set_index('feature')['mean_abs_shap'].rank(ascending=False).loc[filtered_covariates.columns].sort_values())
