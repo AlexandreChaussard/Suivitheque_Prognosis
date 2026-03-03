@@ -17,6 +17,7 @@ parser.add_argument('-l', '--level', type=str, default='t', help='Taxonomic aggr
 parser.add_argument('--rank', type=bool, default=False, help='Perform ranking of features across all classifiers.')
 parser.add_argument('--skip', type=int, default=0, help='Skip CV experiments.')
 parser.add_argument('-f', '--features', type=int, default=-1, help='Number of features to keep from SHAP importance (precomputed, available in SHAP.csv).')
+parser.add_argument('-sf', '--shapfile', type=str, default="SHAP", help='SHAP file to use for feature selection (precomputed, available in SHAP.csv or SHAP_vanilla.csv).')
 args = parser.parse_args()
 config = vars(args)
 
@@ -35,6 +36,8 @@ oversample_multiplier = config['oversampler']
 model = config['model']
 balanced_oversampler = True if config['strategy'] == 'balanced' else False
 n_features = config['features']
+shap_file_name = config['shapfile']
+metricsfolder_path = 'metrics' if 'vanilla' not in shap_file_name else 'metrics_vanilla'
 
 artifact_name = f'Suivitheque_{sub_case}_prognosis_{"-".join(map(str, prognosis))}_seed_{seed}'
 
@@ -112,7 +115,7 @@ filtered_counts = counts.loc[labels.index]
 filtered_covariates = covariates.loc[labels.index]
 
 if n_features > 0:
-    selected_species = pd.read_csv('./SHAP.csv', index_col=0).head(n_features)['feature'].apply(lambda x: x.split('|')[-1]).tolist()
+    selected_species = pd.read_csv(f'./{shap_file_name}.csv', index_col=0).head(n_features)['feature'].apply(lambda x: x.split('|')[-1]).tolist()
     columns = counts.columns
     for col in columns:
         match = False
@@ -123,7 +126,7 @@ if n_features > 0:
         if not match:
             filtered_counts = filtered_counts.drop(columns=col)
     filtered_covariates = filtered_covariates[['age']]
-    print(f'Using top {n_features} features from SHAP importance: {selected_species}')
+    print(f'Using top {n_features} features from {shap_file_name}.csv importance: {selected_species}')
 
 # ---------------
 # Training the models
@@ -206,7 +209,7 @@ if not config['rank']:
         if 'roc' in m or 'pr_' in m or 'sensitivity' in m or 'specificity' in m:
             df_metrics[m] = metrics[m]
     df_metrics.index = ['mean', 'ci_lo', 'ci_hi']
-    metrics_path = f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_metrics_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv'
+    metrics_path = f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_metrics_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv'
     df_metrics.to_csv(metrics_path, index=True)
     metrics['predictions'].to_csv(metrics_path[:-4] + '_predictions.csv', index=True)
     print(f'Metrics saved to {metrics_path}')
@@ -217,14 +220,14 @@ if not config['rank']:
         shap_rank = metrics['shap_rank']
         if cfg.model == 'miostone':
             shap = shap['s']
-        shap.to_csv(f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
-        shap_rank.to_csv(f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_rank_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
+        shap.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
+        shap_rank.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_rank_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
         metrics['signed_shap'].to_csv(
-            f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
+            f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
             index=True
         )
         metrics['data_signed_shap'].to_csv(
-            f'metrics/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_data_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
+            f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_data_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
             index=True
         )
 

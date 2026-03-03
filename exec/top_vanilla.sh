@@ -14,7 +14,7 @@ for m in "${models[@]}"; do
   for top in "${top_values[@]}"; do
     for o in "${oversamplers[@]}"; do
       echo ">>> Running: times=${times}, model=${m}, oversampler=${o}, top=${top}, repeats=${repeats}"
-      python3 train.py -r "$repeats" -m "$m" -c "$covariates" -t "$times" -a "$augmentation" -o "$o" -l "$level" -f "$top"
+      python3 train.py -r "$repeats" -m "$m" -c "$covariates" -t "$times" -a "$augmentation" -o "$o" -l "$level" -f "$top" -sf "SHAP_vanilla"
     done
   done
 done

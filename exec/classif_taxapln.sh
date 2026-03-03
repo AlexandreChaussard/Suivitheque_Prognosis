@@ -3,11 +3,11 @@
 repeats=20
 covariates="True"
 times="12"
-models=("lightgbm" "mlp" "logreg" "rf") #("mlp" "logreg" "hgbc" "rf")
-oversamplers=("-1.0" "-2.0" "0.5" "1.25" "1.5" "2.0" "5.0" "10.0") #("-2.0" "-1.0" "0.5" "2.0" "4.0" "6.0" "8.0" "10.0" "12.0" "14.0" "16.0" "20.0") #("-2.0" "-1.0" "0.5" "2.0" "3.0" "4.0" "5.0" "6.0" "7.0" "8.0" "9.0" "10.0")
-augmentation="phylomix"
+models=("lightgbm" "mlp" "logreg" "rf")
+oversamplers=("-1.0" "-2.0" "0.5" "1.25" "1.5" "2.0" "5.0" "10.0")
+augmentation="specific"
 level='s'
-top=30
+top=-1
 #=====================
 
 for m in "${models[@]}"; do
