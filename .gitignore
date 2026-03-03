@@ -214,3 +214,5 @@ __marimo__/
 /_pic/*
 /source_old/*
 .~lock.*
+*.pth
+*.npy

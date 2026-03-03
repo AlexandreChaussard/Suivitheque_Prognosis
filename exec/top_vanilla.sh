@@ -3,7 +3,7 @@
 repeats=20
 covariates="True"
 times="12"
-models=('mlp') #("lightgbm" "mlp" "logreg" "rf")
+models=("lightgbm" "mlp" "logreg" "rf")
 oversamplers=("-1.0")
 top_values=(10 20 30 40 50)
 augmentation="specific"

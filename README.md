@@ -31,6 +31,9 @@ We recommend running the scripts in the following order.
 ### Feature selection with SHAP importance
 - `exec/top_taxapln.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP.csv` importance scores (computed from LightGBM with TaxaPLN augmentation at $\beta = 2.0$).
 - `exec/top_vanilla.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP_vanilla.csv` importance scores (computed from LightGBM without augmentation, `Imbalanced` mode).
+### Evaluating classifiers with feature selection and augmentation
+- `exec/classif_top_taxapln.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP.csv` importance scores (computed from LightGBM with TaxaPLN augmentation at $\beta = 2.0$), and metadata-aware TaxaPLN flare-to-relapse augmentation at different thresholds.
+- `exec/classif_top_phylomix.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP.csv` importance scores, and PhyloMix augmentation at different thresholds (no metadata).
 ### Visualization of model performance and feature importance
 - `vizualisations.ipynb` enables to generate all figures, including performance metrics and feature importance visualizations.
 
