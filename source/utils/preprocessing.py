@@ -2,8 +2,6 @@ import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.preprocessing import LabelEncoder, label_binarize
 
-from pyPLNmodels import Pln
-
 def precode_data(counts, label, covariates=None):
     """
     Encode labels as integers and binarize for multi-class metrics
@@ -67,10 +65,6 @@ class CompositionalTransformer(BaseEstimator):
             rss = expX.sum(axis=1, keepdims=True)
             rss[rss == 0] = 1.0
             return expX / rss
-        if self.method == "pln":
-            pln_model_ = Pln(X + 1e-12, add_const=True)  # avoid zeros filtered by the package
-            pln_model_.fit(tol=1e-5, nb_max_iteration=30_000)
-            return pln_model_.latent_mean.numpy()
         # CLR
         Xp = X + float(self.pseudocount)
         logX = np.log(Xp)

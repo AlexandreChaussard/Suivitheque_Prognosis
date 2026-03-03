@@ -1,5 +1,3 @@
-from typing import Tuple
-
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 import matplotlib as mpl
@@ -12,7 +10,7 @@ plt.rcParams["figure.figsize"] = (6, 4)
 from sklearn.utils import check_random_state
 
 
-def bootstrap_ci(values, n_boot=2000, alpha=0.05, rng=None) -> Tuple[float, Tuple[float,float]]:
+def bootstrap_ci(values, n_boot=2000, alpha=0.05, rng=None):
     values = np.asarray(values, dtype=float)
     rng = check_random_state(rng)
     n = len(values)

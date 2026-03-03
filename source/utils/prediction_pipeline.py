@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import os
 
 import matplotlib.pyplot as plt
@@ -10,14 +8,10 @@ plt.rcParams["figure.figsize"] = (6, 4)
 from sklearn.base import BaseEstimator
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, HistGradientBoostingClassifier
+from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
 from source.classifiers import MLPClassifier
 from lightgbm import LGBMClassifier
 from sklearn.dummy import DummyClassifier
-
-#from ogboost import GradientBoostingOrdinal
-#from mord import LogisticAT
-#from orf import OrderedForest
 
 from source.utils.config import Config
 from source.utils.preprocessing import CompositionalTransformer
@@ -30,9 +24,6 @@ from imblearn.under_sampling import RandomUnderSampler
 from imblearn.pipeline import Pipeline as ImbPipeline
 
 def build_estimator(model_name: str, cfg: Config, n_classes: int, taxa_full_names: list) -> BaseEstimator:
-    if model_name.startswith('ord_'):
-        clf = build_estimator(model_name.replace('ord_', ''), cfg, n_classes, taxa_full_names)
-        return OrdinalClassifier(clf)
     if model_name == "logreg":
         p = cfg.logreg_params.copy()
         clf = LogisticRegression(**p)

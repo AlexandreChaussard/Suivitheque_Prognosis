@@ -9,6 +9,15 @@ This repository contains code for predicting IBD flare within a year of microbio
 The complete dataset is made available [here](https://github.com/AlexandreChaussard/Suivitheque_Prognosis/tree/master/source/data/Suivitheque/All).
 The remission-only dataset is made available [here](https://github.com/AlexandreChaussard/Suivitheque_Prognosis/tree/master/source/data/Suivitheque/remission).
 
+# 🛠 Prerequisites
+
+The code is implemented in Python 3.11 and relies on several libraries. 
+To install the requirements, you can use the following command:
+
+```bash
+pip install -r requirements.txt
+```
+
 # 🔎 How to reproduce the experiments
 
 Experiments can be reproduced by running the dedicated scripts in the `exec` folder.
