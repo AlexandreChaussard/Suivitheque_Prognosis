@@ -833,8 +833,8 @@
 483,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Lachnoclostridium|s__Lachnoclostridium_SGB4602,4.049436512113173e-07,8.220235801612343e-08,8.456431530340445e-07
 257,p__Bacillota|c__CFGB3072|o__OFGB3072|f__FGB3072|g__GGB9784|s__GGB9784_SGB15407,2.426626044162142e-07,2.8116257224035908e-08,5.431897588842143e-07
 198,p__Bacillota|c__CFGB2932|o__OFGB2932|f__FGB2932|g__GGB9261|s__GGB9261_SGB14209,2.9132032681158494e-08,0.0,8.739609804347548e-08
-7,anast_ileorec,0.0,0.0,0.0
 793,p__Proteobacteria|c__Alphaproteobacteria|o__Caulobacterales|f__Caulobacteraceae|g__Brevundimonas|s__Brevundimonas_nasdae,0.0,0.0,0.0
 6,anast_ileoana,0.0,0.0,0.0
+7,anast_ileorec,0.0,0.0,0.0
 4,PSC,0.0,0.0,0.0
 3,PPI,0.0,0.0,0.0

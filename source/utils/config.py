@@ -24,6 +24,7 @@ class Config:
     oversample: str = "phylomix"
     oversample_multiplier: float = 0.0
     balanced_oversampler: bool = False
+    transfer_epochs = 400
 
     # Covariates
     use_covariates = True

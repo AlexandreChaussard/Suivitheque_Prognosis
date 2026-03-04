@@ -25,6 +25,7 @@ from source.utils.cache import hash_dataset, load_or_fit_split
 import inspect
 import seaborn as sns
 import shap as shap_package
+import torch
 
 
 def run_classification_repeated_cv(
@@ -131,7 +132,11 @@ def run_classification_repeated_cv(
             all_shaps_dfs.append(df_split_shaps)
 
             if hasattr(signed_shaps, 'data') and signed_shaps.data is not None:
-                df_split_data = pd.DataFrame(signed_shaps.data, columns=clean_names, index=te_idx)
+                if isinstance(signed_shaps.data, torch.Tensor):
+                    data_array = signed_shaps.data.cpu().numpy()
+                else:
+                    data_array = signed_shaps.data
+                df_split_data = pd.DataFrame(data_array, columns=clean_names, index=te_idx)
                 all_data_dfs.append(df_split_data)
 
         for i, idx in enumerate(te_idx):

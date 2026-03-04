@@ -96,6 +96,7 @@ def build_pipeline(cfg: Config, n_classes: int, taxa_names = None, n_counts = -1
                 save_path=path.replace('taxapln_cache', 'transferspecific_taxapln_cache'),
                 taxonomic_level='t',
                 random_state=cfg.random_state,
+                n_epochs=cfg.transfer_epochs,
                 device='cuda'
             )
         steps.append(("all_oversampler", oversampler))

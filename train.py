@@ -170,7 +170,6 @@ if not config['rank']:
         sampling_strategy = 'Weighted'
         cfg.rf_params['class_weight'] = 'balanced'
         cfg.logreg_params['class_weight'] = 'balanced'
-        cfg.histgradientboosting_params['class_weight'] = 'balanced'
         cfg.lightgbm_params['class_weight'] = 'balanced'
 
 
