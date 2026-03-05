@@ -24,16 +24,16 @@ class Config:
     oversample: str = "phylomix"
     oversample_multiplier: float = 0.0
     balanced_oversampler: bool = False
-    transfer_epochs = 400
+    transfer_epochs = 50
 
     # Covariates
     use_covariates = True
     covariates = None
 
-    # Taxonomic aggregation level: one of 'p','c','o','f','g','s','t'
+    # Taxonomic aggregation level: 'p','c','o','f','g','s','t'
     aggregate_level: str = 't'
 
-    # Defaults (used when not searching)
+    # Model parameters
     logreg_params = {
         "C": 1.0,
         "penalty": "l2",

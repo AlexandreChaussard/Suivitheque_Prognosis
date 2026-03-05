@@ -234,7 +234,7 @@ class FlareTransferSpecificTaxaPLN(BaseOverSampler):
         covariate_names=None,
         n_counts=None,
         random_state=None,
-        n_epochs=400,
+        n_epochs=50,
         taxonomic_level='t',
         device=None,
         multiplier=1.0,
@@ -267,7 +267,7 @@ class FlareTransferSpecificTaxaPLN(BaseOverSampler):
         counts = pd.DataFrame(counts, columns=self.taxa_names)
         covariates = pd.DataFrame(covariates, columns=self.covariate_names)
 
-        flare_epochs = 1500
+        flare_epochs = 1000
         flare_path = './cache_taxapln_flare/taxapln_' + str(flare_epochs) + '_f' + str(len(self.taxa_names) + len(self.covariate_names))
         if not os.path.exists(flare_path + '.pth'):
             import source.data.loader as dataloader

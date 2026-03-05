@@ -457,8 +457,8 @@
 80,p__Bacillota|c__CFGB1347|o__OFGB1347|f__FGB1347|g__GGB3288,377.31,366.704,387.23025
 266,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Feifaniaceae|g__Feifania,377.545,366.63975,387.62275
 104,p__Bacillota|c__CFGB1776|o__OFGB1776|f__FGB1776|g__GGB4683,378.365,368.59925000000004,387.265
-105,p__Bacillota|c__CFGB1776|o__OFGB1776|f__FGB1776|g__GGB4684,378.635,367.915,388.48125
 463,p__Bacteroidota|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__Gallalistipes,378.635,368.22975,388.07574999999997
+105,p__Bacillota|c__CFGB1776|o__OFGB1776|f__FGB1776|g__GGB4684,378.635,367.915,388.48125
 57,p__Bacillota|c__CFGB1011|o__OFGB1011|f__FGB1011|g__GGB2652,379.0,370.018,387.965
 221,p__Bacillota|c__CFGB9583|o__OFGB9583|f__FGB9583|g__GGB3490,379.125,368.83525,388.34024999999997
 74,p__Bacillota|c__CFGB1258|o__OFGB1258|f__FGB1258|g__GGB3052,379.48,371.0245,387.28049999999996
@@ -475,8 +475,8 @@
 356,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB45540,382.06,373.118,389.97525
 213,p__Bacillota|c__CFGB9119|o__OFGB9119|f__FGB9119|g__GGB4651,382.49,373.454,390.36725
 102,p__Bacillota|c__CFGB1765|o__OFGB1765|f__FGB1765|g__GGB4603,382.83,372.3995,391.8215
-347,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB13493,383.525,375.0045,391.30225
 409,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__Yanshouia,383.525,373.75,392.3
+347,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB13493,383.525,375.0045,391.30225
 365,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB9495,383.65,374.8645,391.44025
 352,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB34228,383.715,374.49975,392.29075
 497,p__Proteobacteria|c__Deltaproteobacteria|o__Desulfovibrionales|f__Desulfovibrionaceae|g__GGB28319,383.72,375.20849999999996,392.02725
@@ -512,7 +512,7 @@
 136,p__Bacillota|c__CFGB2954|o__OFGB2954|f__FGB2954|g__GGB9297,397.38,393.82925,400.29525
 461,p__Bacteroidota|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__GGB1689,397.39,394.27475,400.20074999999997
 480,p__Proteobacteria|c__Alphaproteobacteria|o__Caulobacterales|f__Caulobacteraceae|g__Brevundimonas,398.075,394.305,400.575
-6,anast_ileoana,400.07,399.295,400.95
 4,PSC,400.07,399.295,400.95
-3,PPI,400.07,399.295,400.95
+6,anast_ileoana,400.07,399.295,400.95
 7,anast_ileorec,400.07,399.295,400.95
+3,PPI,400.07,399.295,400.95

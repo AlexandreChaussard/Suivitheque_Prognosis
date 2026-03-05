@@ -167,8 +167,8 @@
 427,p__Bacillota|c__Erysipelotrichia|o__Erysipelotrichales|f__Erysipelotrichaceae|g__Holdemania,215.795,200.92950000000002,230.64225
 260,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Eubacteriales_Family_XIII_Incertae_Sedis|g__GGB2987,217.47,198.1415,237.285
 281,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Faecalimonas,218.795,198.3375,238.91075
-451,p__Bacteroidota|c__Bacteroidia|o__Bacteroidales|f__Barnesiellaceae|g__Coprobacter,219.72,201.8435,236.9305
 29,p__Actinobacteria|c__Coriobacteriia|o__Coriobacteriales|f__Coriobacteriaceae|g__Collinsella,219.72,205.416,235.02200000000002
+451,p__Bacteroidota|c__Bacteroidia|o__Bacteroidales|f__Barnesiellaceae|g__Coprobacter,219.72,201.8435,236.9305
 77,p__Bacillota|c__CFGB1292|o__OFGB1292|f__FGB1292|g__GGB3109,220.715,205.58625,237.2025
 344,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__Fournierella,221.75,201.25799999999998,242.0235
 328,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Sellimonas,222.39,206.02,239.48399999999998
@@ -250,8 +250,8 @@
 200,p__Bacillota|c__CFGB72924|o__OFGB72924|f__FGB72924|g__GGB3612,256.145,237.5255,275.351
 155,p__Bacillota|c__CFGB3038|o__OFGB3038|f__FGB3038|g__GGB33586,258.285,239.20950000000002,278.3685
 43,p__Actinobacteria|c__Coriobacteriia|o__Eggerthellales|f__Eggerthellaceae|g__Gordonibacter,259.21,240.955,278.70725
-377,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB9627,260.65,240.349,279.71299999999997
 114,p__Bacillota|c__CFGB2839|o__OFGB2839|f__FGB2839|g__GGB9089,260.65,239.99375,281.3735
+377,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB9627,260.65,240.349,279.71299999999997
 289,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__GGB3537,260.75,239.1525,280.45725
 166,p__Bacillota|c__CFGB3048|o__OFGB3048|f__FGB3048|g__GGB9561,262.425,239.71675,284.53549999999996
 337,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__Angelakisella,262.59,242.14100000000002,283.08549999999997

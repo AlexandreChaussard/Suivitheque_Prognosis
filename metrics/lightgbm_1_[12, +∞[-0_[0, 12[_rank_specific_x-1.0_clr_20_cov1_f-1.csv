@@ -505,8 +505,8 @@
 481,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__GGB3606|s__GGB3606_SGB4870|t__SGB4870,528.135,496.96625,558.4359999999999
 132,p__Bacillota|c__CFGB1211|o__OFGB1211|f__FGB1211|g__GGB2970|s__GGB2970_SGB3952|t__SGB3952,528.19,497.79525,560.4359999999999
 441,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Coprococcus|s__Coprococcus_eutactus|t__SGB5117,528.595,496.13849999999996,557.0815
-514,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Lachnoclostridium|s__Lachnoclostridium_sp_An118|t__SGB4623,529.025,498.93825,556.7315
 493,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__GGB3817|s__GGB3817_SGB5182|t__SGB5182,529.025,502.172,554.48125
+514,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Lachnoclostridium|s__Lachnoclostridium_sp_An118|t__SGB4623,529.025,498.93825,556.7315
 310,p__Bacillota|c__Clostridia|o__Candidatus_Borkfalkiales|f__Candidatus_Borkfalkiaceae|g__Candidatus_Borkfalkia|s__Candidatus_Borkfalkia_ceftriaxoniphila|t__SGB14027,529.17,502.593,557.00425
 625,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB9620|s__GGB9620_SGB15068|t__SGB15068,529.395,501.19925,555.2742499999999
 531,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Mediterraneibacter_glycyrrhizinilyticus|t__SGB59852,529.72,501.64824999999996,558.0397499999999
@@ -564,8 +564,8 @@
 291,p__Bacillota|c__CFGB77241|o__OFGB77241|f__FGB77241|g__GGB45497|s__GGB45497_SGB63169|t__SGB63169,544.495,517.1922500000001,570.9895
 159,p__Bacillota|c__CFGB1425|o__OFGB1425|f__FGB1425|g__GGB3491|s__GGB3491_SGB4665|t__SGB4665,544.66,515.0185,571.5755
 135,p__Bacillota|c__CFGB1226|o__OFGB1226|f__FGB1226|g__GGB2998|s__GGB2998_SGB3989|t__SGB3989,544.745,515.3645,573.77675
-590,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB13489|s__GGB13489_SGB15224|t__SGB15224,544.925,516.88425,571.04575
 512,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Lachnoclostridium|s__Lachnoclostridium_pacaense|t__SGB4763,544.925,516.79,571.0945
+590,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__GGB13489|s__GGB13489_SGB15224|t__SGB15224,544.925,516.88425,571.04575
 1,Biologics,546.0,516.1745,574.5807500000001
 158,p__Bacillota|c__CFGB1380|o__OFGB1380|f__FGB1380|g__GGB3363|s__GGB3363_SGB4448|t__SGB4448,546.55,519.85875,572.3252500000001
 569,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__Drancourtella|s__Drancourtella_massiliensis|t__SGB4619,548.61,523.863,572.62075
@@ -629,8 +629,8 @@
 166,p__Bacillota|c__CFGB1765|o__OFGB1765|f__FGB1765|g__GGB4566|s__GGB4566_SGB6305|t__SGB6305,565.355,542.604,587.168
 320,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Christensenellaceae|g__Christensenella|s__Christensenella_timonensis|t__SGB29340,565.675,545.18875,586.2302500000001
 446,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Diplocloster|s__Diplocloster_modestus|t__SGB82499,565.965,541.0145,588.8262500000001
-433,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Blautia|s__Blautia_stercoris|t__SGB4788,566.045,542.08375,588.16725
 61,p__Actinobacteria|c__Coriobacteriia|o__Coriobacteriales|f__Coriobacteriaceae|g__Collinsella|s__Collinsella_tanakaei|t__SGB14737,566.045,539.211,590.1255
+433,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Blautia|s__Blautia_stercoris|t__SGB4788,566.045,542.08375,588.16725
 513,p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Lachnoclostridium|s__Lachnoclostridium_phocaeense|t__SGB4622,566.105,539.73975,593.40275
 185,p__Bacillota|c__CFGB2838|o__OFGB2838|f__FGB2838|g__GGB9086|s__GGB9086_SGB14014|t__SGB14014,566.5,544.58325,587.7352500000001
 771,p__Bacteroidota|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_stercorirosoris|t__SGB1848,567.715,545.6175000000001,588.8355
@@ -889,8 +889,8 @@
 284,p__Bacillota|c__CFGB58251|o__OFGB58251|f__FGB58251|g__GGB9762|s__GGB9762_SGB15377|t__SGB15377,627.685,621.44,631.645
 869,p__Proteobacteria|c__Deltaproteobacteria|o__Desulfovibrionales|f__Desulfovibrionaceae|g__GGB28319|s__GGB28319_SGB40892|t__SGB40892,627.915,621.9545,631.5952500000001
 187,p__Bacillota|c__CFGB2840|o__OFGB2840|f__FGB2840|g__GGB9091|s__GGB9091_SGB14020|t__SGB14020,628.05,622.49975,631.4452500000001
+6,anast_ileoana,630.87,629.91,631.92025
 7,anast_ileorec,630.87,629.91,631.92025
 846,p__Proteobacteria|c__Alphaproteobacteria|o__Caulobacterales|f__Caulobacteraceae|g__Brevundimonas|s__Brevundimonas_nasdae|t__SGB89347,630.87,629.91,631.92025
-6,anast_ileoana,630.87,629.91,631.92025
 4,PSC,630.87,629.91,631.92025
 3,PPI,630.87,629.91,631.92025

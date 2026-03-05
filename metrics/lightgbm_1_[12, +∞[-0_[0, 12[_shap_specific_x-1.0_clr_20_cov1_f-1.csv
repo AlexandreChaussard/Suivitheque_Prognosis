@@ -890,7 +890,7 @@
 869,p__Proteobacteria|c__Deltaproteobacteria|o__Desulfovibrionales|f__Desulfovibrionaceae|g__GGB28319|s__GGB28319_SGB40892|t__SGB40892,1.2794429632393932e-07,0.0,3.8383288897181796e-07
 127,p__Bacillota|c__CFGB1012|o__OFGB1012|f__FGB1012|g__GGB2657|s__GGB2657_SGB3578|t__SGB3578,8.096735365688801e-08,0.0,1.9044477306306365e-07
 4,PSC,0.0,0.0,0.0
-6,anast_ileoana,0.0,0.0,0.0
-7,anast_ileorec,0.0,0.0,0.0
 3,PPI,0.0,0.0,0.0
 846,p__Proteobacteria|c__Alphaproteobacteria|o__Caulobacterales|f__Caulobacteraceae|g__Brevundimonas|s__Brevundimonas_nasdae|t__SGB89347,0.0,0.0,0.0
+7,anast_ileorec,0.0,0.0,0.0
+6,anast_ileoana,0.0,0.0,0.0

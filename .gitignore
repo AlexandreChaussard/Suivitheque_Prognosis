@@ -216,3 +216,5 @@ __marimo__/
 .~lock.*
 *.pth
 *.npy
+.vs
+*.bat
