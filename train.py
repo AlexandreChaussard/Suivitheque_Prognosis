@@ -10,7 +10,7 @@ parser.add_argument('-c', '--covariates', type=bool, default=True, help='Select 
 parser.add_argument('-t', '--times', type=str, default="12_24", help='Labelling times in month')
 parser.add_argument('-o', '--oversampler', type=float, default=3., help='Oversampling multiplication factor.')
 parser.add_argument('-a', '--augmentation', type=str, default='taxapln', help='Oversampling method: taxapln or phylomix.')
-parser.add_argument('-m', '--model', type=str, default='none', help='Model to use: rf, gbc, logreg, hgbc, miostone, corn_miostone.')
+parser.add_argument('-m', '--model', type=str, default='none', help='Model to use: lightgbm, logreg, rf, mlp.')
 parser.add_argument('-p', '--preprocessing', type=str, default='clr', help='Preprocessing type: clr, taxapln')
 parser.add_argument('-s', '--strategy', type=str, default='balanced', help='Use balanced oversampling or all')
 parser.add_argument('-l', '--level', type=str, default='t', help='Taxonomic aggregation level: p, c, o, f, g, s, t')
@@ -217,8 +217,6 @@ if not config['rank']:
         print('Preparing plots...')
         shap = metrics['shap']
         shap_rank = metrics['shap_rank']
-        if cfg.model == 'miostone':
-            shap = shap['s']
         shap.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
         shap_rank.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_rank_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
         metrics['signed_shap'].to_csv(
