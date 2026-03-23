@@ -38,10 +38,8 @@ def aggregate_pr_curves(recalls, precisions, n_points: int = 101):
     grid = np.linspace(0, 1, n_points)
     prec_interp = []
     for r, p in zip(recalls, precisions):
-        # Convention : trier le rappel en ordre croissant
         order = np.argsort(r)
         r_sorted, p_sorted = r[order], p[order]
-        # Pour chaque point du grid, prendre la précision maximale pour recall >= grid (interpolation par paliers)
         interp = np.zeros_like(grid)
         for i, g in enumerate(grid):
             mask = r_sorted >= g
@@ -70,7 +68,6 @@ def plot_roc_aggregated(fprs, tprs, title="ROC (mean ± 95% CI)", figax=None, le
     else:
         fig, ax = figax
         ax.plot(f, m, label="mean ROC", color='royalblue')
-        # Plot the starting point at (0, m[0])
         ax.plot([0, 0], [0, m[0]], color='royalblue')
         ax.fill_between(f, lo, hi, alpha=0.2, label="95% CI", color='cornflowerblue')
         ax.plot([0,1], [0,1], linestyle='--', lw=1, color='k', alpha=0.7)
@@ -171,9 +168,8 @@ def plot_shap(shap_df, title=None, max_display=50, taxonomic_level=1):
 
 def plot_rank(rank_df, title=None, max_display=50, taxonomic_level=1, figsize_x=12, ax=None, bar=True):
     """
-    Plot the top-N features by mean rank (lower is better).
-    Expects columns: ['feature', 'mean_rank', 'min_rank', 'max_rank'].
-    Bars show mean rank; error bars span [min_rank, max_rank].
+    Plot the top-N features by mean rank
+    Bars show mean rank, error bars span [min_rank, max_rank].
 
     Parameters
     ----------
