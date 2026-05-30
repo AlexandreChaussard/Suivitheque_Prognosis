@@ -3,16 +3,16 @@
 repeats=20
 covariates="True"
 times="12"
-models=("lightgbm" "mlp" "logreg" "rf")
-oversamplers=("-1.0" "-2.0" "0.5" "1.25" "1.5" "2.0" "5.0" "10.0")
-augmentation="phylomix"
+models=("lightgbm")
+oversamplers=("2.0")
+augmentation="specific"
 level='s'
-top=30
+top=-1
 #=====================
 
 for m in "${models[@]}"; do
   for o in "${oversamplers[@]}"; do
     echo ">>> Running: times=${times}, model=${m}, oversampler=${o}, repeats=${repeats}, covariates=${covariates}"
-    python3 train.py -r "$repeats" -m "$m" -c "$covariates" -t "$times" -a "$augmentation" -o "$o" -l "$level" -f $top
+    python3 train.py -r "$repeats" -m "$m" -c "$covariates" -t "$times" -a "$augmentation" -o "$o" -l "$level" -covonly "-1"
   done
 done

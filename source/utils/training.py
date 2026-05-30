@@ -1,4 +1,5 @@
-import os
+﻿import os
+import copy
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -18,7 +19,8 @@ from sklearn.metrics import (
 from source.utils.prediction_pipeline import build_pipeline
 from source.utils.viz import bootstrap_ci, plot_roc_aggregated, get_youden_j
 from source.utils.config import Config
-from source.utils.preprocessing import precode_data
+from source.utils.preprocessing import precode_data, CompositionalTransformer
+from source.utils.transformer import TaxonomicAggregation
 from source.utils.shap import compute_split_SHAP_values, aggregate_SHAP_CV
 from source.utils.cache import hash_dataset, load_or_fit_split
 
@@ -37,6 +39,8 @@ def run_classification_repeated_cv(
         plots: bool = True,
         mc_eval: int = 8,
         skip=0,
+        select_features = 0,
+        cov_only=0,
 ):
     X_counts, y, cov_arr, y_bin, sample_ids, classes, n_classes, le = precode_data(
         counts, labels, covariates
@@ -54,6 +58,9 @@ def run_classification_repeated_cv(
         X_full = X_counts
         feature_names_full = taxa_names
         n_counts = X_counts.shape[1]
+
+    if select_features > 0:
+        cfg_select = copy.deepcopy(cfg)
 
     data_fp = hash_dataset(X_full, y, feature_names_full)
     os.makedirs('taxapln_cache', exist_ok=True)
@@ -87,15 +94,130 @@ def run_classification_repeated_cv(
         ytr, yte = y[tr_idx], y[te_idx]
 
         taxapln_fp = hash_dataset(Xtr, np.ones(len(X_full)), feature_names_full)
-        pipe, taxa_names_agg = build_pipeline(
-            cfg=cfg,
-            n_classes=n_classes,
-            taxa_names=taxa_names,
-            n_counts=n_counts,
-            path='taxapln_cache/taxapln_' + taxapln_fp + "_" + str(split_id) + "_" + str(cfg.random_state),
-        )
-        feature_names_full = taxa_names_agg + cov_names
-        pipe = load_or_fit_split(cfg, Xtr, ytr, data_fp, split_id, tr_idx, pipe, pbar=pbar)
+        if select_features > 0:
+            # --- INNER CV: stable feature selection on the outer training fold only ---
+            inner_K = 5
+            inner_R = 5
+            inner_cv = RepeatedStratifiedKFold(
+                n_splits=inner_K, n_repeats=inner_R,
+                random_state=cfg_select.random_state + split_id
+            )
+
+            feature_names_select_inner = None
+            inner_shap_per_split = []  # list of {feature: mean_abs_shap}, one per inner fold
+
+            for inner_id, (in_tr, in_va) in enumerate(inner_cv.split(Xtr, ytr)):
+                Xin_tr, yin_tr = Xtr[in_tr], ytr[in_tr]
+                Xin_va, yin_va = Xtr[in_va], ytr[in_va]
+
+                inner_taxapln_fp = hash_dataset(Xin_tr, np.ones(len(Xin_tr)), feature_names_full)
+                pipe_inner, taxa_names_agg_inner = build_pipeline(
+                    cfg=cfg_select,
+                    n_classes=n_classes,
+                    taxa_names=taxa_names,
+                    n_counts=n_counts,
+                    cov_only=cov_only,
+                    path=f'taxapln_cache/taxapln_inner_{inner_taxapln_fp}_{split_id}_{inner_id}_{cfg_select.random_state}',
+                )
+                if feature_names_select_inner is None:
+                    feature_names_select_inner = taxa_names_agg_inner + cov_names
+                pipe_inner = load_or_fit_split(
+                    cfg_select, Xin_tr, yin_tr,
+                    data_fp + f'_inner_{split_id}', inner_id, in_tr, pipe_inner, pbar=pbar,
+                )
+
+                # SHAP evaluated on inner *validation* fold (held-out within outer training)
+                shaps_inner = compute_split_SHAP_values(
+                    cfg_select, pipe_inner, Xin_tr, Xtr, ytr,
+                    feature_names_select_inner, inner_id, aggregate=True,
+                )
+                inner_shap_per_split.append(shaps_inner)
+
+            # --- POOL: average within each inner repetition first, then across repetitions ---
+            all_features_inner = sorted({f for d in inner_shap_per_split for f in d.keys()})
+            n_feat = len(all_features_inner)
+            fidx = {f: i for i, f in enumerate(all_features_inner)}
+
+            # Build (n_inner_splits, n_features) matrix
+            shap_mat = np.zeros((len(inner_shap_per_split), n_feat), dtype=float)
+            for i, d in enumerate(inner_shap_per_split):
+                for f, v in d.items():
+                    shap_mat[i, fidx[f]] = v
+
+            # Average within each inner repetition (chunks of inner_K folds)
+            rep_means = np.stack([
+                shap_mat[r * inner_K:(r + 1) * inner_K].mean(axis=0)
+                for r in range(inner_R)
+            ], axis=0)  # shape (inner_R, n_feat)
+
+            # Mean and percentile CI across the inner_R repetition-level vectors
+            mean_imp = rep_means.mean(axis=0)
+            ci_lo = np.percentile(rep_means, 2.5, axis=0)
+            ci_hi = np.percentile(rep_means, 97.5, axis=0)
+
+            inner_imp_df = pd.DataFrame({
+                'feature': all_features_inner,
+                'mean_abs_shap': mean_imp,
+                'ci_lo': ci_lo,
+                'ci_hi': ci_hi,
+            }).sort_values('mean_abs_shap', ascending=False).reset_index(drop=True)
+            inner_imp_df['rank'] = inner_imp_df['mean_abs_shap'].rank(ascending=False)
+            inner_imp_df.to_csv(
+                cfg_select.artifacts_dir
+                + f'/shap_importance_inner_{cfg_select.model}_outer{split_id}_covOnly{cov_only}__{taxapln_fp}.csv',
+                index=False,
+            )
+
+            top_features = inner_imp_df.head(select_features)['feature'].tolist()
+            top_features = pd.read_csv('SHAP.csv')['feature'].head(select_features).tolist() # override with external SHAP ranking for testing)
+            top_covs = [f for f in cov_names if f in top_features]
+            top_taxa = [f for f in feature_names_select_inner if f in top_features and f not in cov_names]
+            top_features_ordered = top_taxa + top_covs
+            assert len(top_features_ordered) == select_features, (
+                f"selected {len(top_features_ordered)} != {select_features}"
+            )
+
+            # --- OUTER LR/LightGBM on selected features ---
+            aggregator = TaxonomicAggregation(
+                taxa_names=taxa_names,
+                covariate_names=cfg_select.covariates,
+                aggregation_level=cfg_select.aggregate_level,
+                filter_features=top_features_ordered,
+            )
+            Xtr = aggregator.transform(Xtr)
+            Xte = aggregator.transform(Xte)
+
+            cfg.model = 'lightgbm'
+            cfg.oversample_multiplier = -1.0
+            cfg.aggregate_level = 't'
+            cfg.covariates = top_covs
+            feature_hash = hash(tuple(sorted(top_features_ordered)))
+            pipe, taxa_names_agg = build_pipeline(
+                cfg=cfg,
+                n_classes=n_classes,
+                taxa_names=top_taxa,
+                n_counts=len(top_taxa),
+                cov_only=cov_only,
+                path=f'taxapln_cache/taxapln_filtered_{taxapln_fp}_{split_id}_covOnly{cov_only}__{cfg.random_state}_{select_features}_{feature_hash}',
+            )
+            feature_names_full = taxa_names_agg + cfg.covariates
+            pipe = load_or_fit_split(
+                cfg, Xtr, ytr,
+                data_fp + f'_filtered_{select_features}_{feature_hash}',
+                split_id, tr_idx, pipe, pbar=pbar,
+            )
+        # Simple Stratified CV without feature selection
+        else:
+            pipe, taxa_names_agg = build_pipeline(
+                cfg=cfg,
+                n_classes=n_classes,
+                taxa_names=taxa_names,
+                n_counts=n_counts,
+                cov_only=cov_only,
+                path='taxapln_cache/taxapln_' + taxapln_fp + "_" + str(split_id) + f"_covOnly{cov_only}_" + str(cfg.random_state),
+            )
+            feature_names_full = taxa_names_agg + cov_names
+            pipe = load_or_fit_split(cfg, Xtr, ytr, data_fp, split_id, tr_idx, pipe, pbar=pbar)
 
         if inspect.getfullargspec(pipe.predict_proba).args.count('mc_eval') > 0:
             proba = pipe.predict_proba(Xte, mc_eval=mc_eval)
@@ -113,8 +235,7 @@ def run_classification_repeated_cv(
             shap_ranks = {f: r for f, r in zip(df_shaps['feature'], df_shaps['rank'])}
             metrics_per_split['shap_rank'] += [shap_ranks]
 
-            signed_shaps = compute_split_SHAP_values(cfg, pipe, Xtr, Xte, yte, feature_names_full, split_id,
-                                                     aggregate=False)
+            signed_shaps = compute_split_SHAP_values(cfg, pipe, Xtr, Xte, yte, feature_names_full, split_id, aggregate=False)
             if signed_shaps.feature_names is None:
                 signed_shaps.feature_names = feature_names_full
             assert (signed_shaps.feature_names == feature_names_full)

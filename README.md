@@ -25,17 +25,14 @@ We recommend running the scripts in the following order.
 
 ### Evaluating sequencing granularity for prognosis
 - `exec/taxonomic.sh` evaluates predictive performance of various classifiers at different taxonomic resolutions (genus, species, SGBs).
-### Relapse signal amplification with data augmentation
-- `exec/classif_taxapln.sh` evaluates predictive performance of various classifiers using species-level features, and metadata-aware TaxaPLN flare-to-relapse augmentation at different thresholds.
-- `exec/classif_phylomix.sh` evaluates predictive performance of various classifiers using species-level features, and PhyloMix augmentation at different thresholds (no metadata).
-### Feature selection with SHAP importance
-- `exec/top_taxapln.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP.csv` importance scores (computed from LightGBM with TaxaPLN augmentation at $\beta = 2.0$).
-- `exec/top_vanilla.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP_vanilla.csv` importance scores (computed from LightGBM without augmentation, `Imbalanced` mode).
-### Evaluating classifiers with feature selection and augmentation
-- `exec/classif_top_taxapln.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP.csv` importance scores (computed from LightGBM with TaxaPLN augmentation at $\beta = 2.0$), and metadata-aware TaxaPLN flare-to-relapse augmentation at different thresholds.
-- `exec/classif_top_phylomix.sh` evaluates predictive performance of various classifiers using the top K features selected based on `SHAP.csv` importance scores, and PhyloMix augmentation at different thresholds (no metadata).
-### Visualization of model performance and feature importance
-- `vizualisations.ipynb` enables to generate all figures, including performance metrics and feature importance visualizations.
+### Relapse detection with covariates or microbiome only
+- `exec/classif_covariates_only.sh` evaluates predictive performance with LightGBM using species-level features using only clinical metadata.
+- `exec/classif_microbiome_only.sh` evaluates predictive performance with LightGBM using species-level features using only microbiome features.
+### Relapse detection with varying data imbalance managers
+- `exec/classif_taxapln.sh` evaluates predictive performance of various classifiers using species-level features, and metadata-aware TaxaPLN flare-to-relapse augmentation at different thresholds (includes Imbalanced and Weighted modes).
+- `exec/classif_phylomix.sh` evaluates predictive performance of various classifiers using species-level features, and PhyloMix augmentation at different thresholds (no metadata; includes Imbalanced and Weighted modes).
+### Visualization of model performance and external validation
+- `vizualisations.ipynb` enables to generate all figures, and contains script to perform the external validation of the model.
 
 # 📜 Cite our work
 

@@ -18,6 +18,8 @@ parser.add_argument('--rank', type=bool, default=False, help='Perform ranking of
 parser.add_argument('--skip', type=int, default=0, help='Skip CV experiments.')
 parser.add_argument('-f', '--features', type=int, default=-1, help='Number of features to keep from SHAP importance (precomputed, available in SHAP.csv).')
 parser.add_argument('-sf', '--shapfile', type=str, default="SHAP", help='SHAP file to use for feature selection (precomputed, available in SHAP.csv or SHAP_vanilla.csv).')
+parser.add_argument('-select', type=int, default=0, help='Number of features to select before training in a nested CV scheme')
+parser.add_argument('-covonly', type=int, default=0, help='Whether to use covariates only 1, or filter them out -1, or mixed 0')
 args = parser.parse_args()
 config = vars(args)
 
@@ -38,6 +40,8 @@ balanced_oversampler = True if config['strategy'] == 'balanced' else False
 n_features = config['features']
 shap_file_name = config['shapfile']
 metricsfolder_path = 'metrics' if 'vanilla' not in shap_file_name else 'metrics_vanilla'
+select_features = config['select']
+cov_only = config['covonly']
 
 artifact_name = f'Suivitheque_{sub_case}_prognosis_{"-".join(map(str, prognosis))}_seed_{seed}'
 
@@ -152,6 +156,11 @@ if not config['rank']:
 
     cfg.cv_folds = n_folds
     cfg.cv_repeats = n_repeats
+    
+    cfg.oversample = oversampler
+    cfg.balanced_oversampler = balanced_oversampler
+    if cov_only == 1:
+        cfg.oversample_multiplier = -1.0 if cfg.oversample_multiplier >= 0 else cfg.oversample_multiplier
 
     if oversample_multiplier > 1.0:
         cfg.oversample_multiplier = oversample_multiplier
@@ -173,9 +182,6 @@ if not config['rank']:
         cfg.lightgbm_params['class_weight'] = 'balanced'
 
 
-    cfg.oversample = oversampler
-    cfg.balanced_oversampler = balanced_oversampler
-
     sampling_strategy += ' - ' + cfg.oversample
 
 
@@ -187,6 +193,8 @@ if not config['rank']:
     print('  * CV repeats:', cfg.cv_repeats)
     print('  * Sampling strategy:', sampling_strategy)
     print('  * Using covariates ('+ str(bool(use_covariates)) + '):', ', '.join(list(filtered_covariates.columns)))
+    print('  * Select features:', select_features)
+    print('  * Cov only mode:', cov_only)
     print('  * Skipping:', skips)
     print('  * Artifacts directory:', cfg.artifacts_dir)
 
@@ -201,32 +209,32 @@ if not config['rank']:
     if plots:
         metrics_list += ['shap']
     # It's fine to put covariates, or filtered covariates is the same here (check precode function)
-    metrics = run_classification_repeated_cv(cfg, filtered_counts, labels, covariates=filtered_covariates, mc_eval=mc_eval, metrics=metrics_list, plots=plots, skip=skips)
+    metrics = run_classification_repeated_cv(cfg, filtered_counts, labels, covariates=filtered_covariates, mc_eval=mc_eval, metrics=metrics_list, plots=plots, skip=skips, select_features=select_features, cov_only=cov_only)
 
     df_metrics = pd.DataFrame()
     for m in metrics.keys():
         if 'roc' in m or 'pr_' in m or 'sensitivity' in m or 'specificity' in m:
             df_metrics[m] = metrics[m]
     df_metrics.index = ['mean', 'ci_lo', 'ci_hi']
-    metrics_path = f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_metrics_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv'
+    metrics_path = f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_metrics_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_onlymode{cov_only}_select{select_features}.csv'
     df_metrics.to_csv(metrics_path, index=True)
     metrics['predictions'].to_csv(metrics_path[:-4] + '_predictions.csv', index=True)
     print(f'Metrics saved to {metrics_path}')
 
-    if plots:
+    if plots and select_features <= 0 and cov_only >= 0:
         print('Preparing plots...')
         shap = metrics['shap']
         shap_rank = metrics['shap_rank']
         if cfg.model == 'miostone':
             shap = shap['s']
-        shap.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
-        shap_rank.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_rank_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv', index=True)
+        shap.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_onlymode{cov_only}_select{select_features}.csv', index=True)
+        shap_rank.to_csv(f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_rank_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_onlymode{cov_only}_select{select_features}.csv', index=True)
         metrics['signed_shap'].to_csv(
-            f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
+            f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_onlymode{cov_only}_select{select_features}.csv',
             index=True
         )
         metrics['data_signed_shap'].to_csv(
-            f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_data_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_f{n_features}.csv',
+            f'{metricsfolder_path}/{cfg.model}{taxonomic_level_str}_{"-".join(list(labels.unique()))}_data_signed_shap_{cfg.oversample}_x{cfg.oversample_multiplier}_{cfg.transform}_{cfg.cv_repeats}_cov{use_covariates}_onlymode{cov_only}_select{select_features}.csv',
             index=True
         )
 

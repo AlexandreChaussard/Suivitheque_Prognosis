@@ -40,7 +40,7 @@ class TaxonomicAggregation(BaseEstimator, TransformerMixin):
     """
     _LEVELS = ['p', 'c', 'o', 'f', 'g', 's', 't']  # we roll up from deeper (incl. t__) to any of these
 
-    def __init__(self, taxa_names, covariate_names, aggregation_level):
+    def __init__(self, taxa_names, covariate_names, aggregation_level, filter_features = None):
         """
         Parameters
         ----------
@@ -51,6 +51,7 @@ class TaxonomicAggregation(BaseEstimator, TransformerMixin):
         """
         self.taxa_names = taxa_names
         self.covariate_names = covariate_names
+        self.filter_features = filter_features
         self.aggregation_level = aggregation_level
         if aggregation_level not in self._LEVELS:
             raise ValueError(f"Invalid aggregation level '{aggregation_level}'. "
@@ -72,6 +73,10 @@ class TaxonomicAggregation(BaseEstimator, TransformerMixin):
         self._n_covariates_ = len(self.covariate_names)
         self._keys = keys
         self.aggregated_names_ = [k for k in dict.fromkeys(k for k in keys if k is not None)]
+        if self.filter_features is not None:
+            self.mask = np.where(np.array([1 if f in self.filter_features else 0 for f in self.aggregated_names_ + self.covariate_names]))[0]
+        else:
+            self.mask = np.arange(len(self.aggregated_names_) + self._n_covariates_)
         self._group_index = np.full(self.n_counts_, -1, dtype=int)
         name_to_row = {name: i for i, name in enumerate(self.aggregated_names_)}
         for j, k in enumerate(keys):
@@ -97,11 +102,11 @@ class TaxonomicAggregation(BaseEstimator, TransformerMixin):
         X_agg = X_counts @ self._proj  # (n_samples, n_agg)
 
         if X_cov is not None and X_cov.size:
-            return np.hstack([X_agg, X_cov])
-        return X_agg
+            return np.hstack([X_agg, X_cov])[:, self.mask]
+        return X_agg[:, self.mask]
 
     def get_feature_names_out(self, input_features=None):
-        out = list(self.aggregated_names_)
+        out = list(self.aggregated_names_[self.mask])
         if hasattr(self, "_n_covariates_") and self._n_covariates_ > 0:
             out += self.covariate_names
         return np.array(out, dtype=object)

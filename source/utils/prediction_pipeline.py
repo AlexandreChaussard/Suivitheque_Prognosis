@@ -51,7 +51,7 @@ def build_estimator(model_name: str, cfg: Config, n_classes: int, taxa_full_name
     return clf
 
 
-def build_pipeline(cfg: Config, n_classes: int, taxa_names = None, n_counts = -1, path = None):
+def build_pipeline(cfg: Config, n_classes: int, taxa_names = None, n_counts = -1, path = None, filter_features = None, cov_only = 0):
     steps = []
 
     # Start with standardizing age and log_month covariates if present
@@ -63,7 +63,7 @@ def build_pipeline(cfg: Config, n_classes: int, taxa_names = None, n_counts = -1
         steps.append(("time_preproc", InplaceTransformer(col=time_idx, transformer=StandardScaler())))
 
     # Handle imbalance if specified
-    if cfg.oversample_multiplier > 1.0:
+    if cfg.oversample_multiplier > 1.0 and cov_only >= 0:
         if path is None:
             raise 'Path for saving TaxaPLN must be specified.'
         if cfg.oversample == "phylomix":
@@ -119,7 +119,8 @@ def build_pipeline(cfg: Config, n_classes: int, taxa_names = None, n_counts = -1
         aggregator = TaxonomicAggregation(
             taxa_names=taxa_names,
             covariate_names=cfg.covariates,
-            aggregation_level=cfg.aggregate_level
+            aggregation_level=cfg.aggregate_level,
+            filter_features=filter_features
         )
         # Update n_counts and taxa_names after aggregation to match the new data shape
         n_counts = len(aggregator.aggregated_names_)
@@ -129,16 +130,20 @@ def build_pipeline(cfg: Config, n_classes: int, taxa_names = None, n_counts = -1
     # Handle count preprocessing through CLR if not relative
     if cfg.transform != 'relative':
         # Preprocessing for counts, excludes covariates with n_counts
-        steps.append(("counts_comp", CompositionalTransformer(method='clr', pseudocount=cfg.pseudocount, n_counts=n_counts)))
+        steps.append(("counts_comp", CompositionalTransformer(method=cfg.transform, pseudocount=cfg.pseudocount, n_counts=n_counts)))
 
     # Remove log_month covariate if present, since it's the predictive target and was only used for oversampling
     if "log_month" in cfg.covariates:
         time_idx = cfg.covariates.index("log_month") + n_counts
         steps.append(("remove_log_month", InplaceConstant(col=time_idx, value=0.0)))
     # If covariates are not to be used at all, mask them all
-    if not cfg.use_covariates:
+    if not cfg.use_covariates or cov_only == -1:
         for covariate in cfg.covariates:
             covariate_idx = cfg.covariates.index(covariate) + n_counts
             steps.append((f"no_cov_{covariate}", InplaceConstant(col=covariate_idx, value=0.0)))
+    # If covariate mode is on 1 (only covariates, no counts), mask all count features
+    if cov_only == 1:
+        for i in range(n_counts):
+            steps.append((f"no_count_{i}", InplaceConstant(col=i, value=0.0)))
     steps.append(("clf", build_estimator(cfg.model, cfg, n_classes, taxa_names)))
     return ImbPipeline(steps), taxa_names
